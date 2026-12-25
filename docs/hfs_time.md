@@ -17,7 +17,8 @@ The generator is written in Objective-C for macOS using Apple's Foundation and C
 frameworks. It constructs each calendar date via NSCalendar and NSDateComponents, obtains the
 CoreFoundation absolute time, shifts it with Apple's kCFAbsoluteTimeIntervalSince1904 constant to
 produce the unsigned 32-bit HFS value, and round-trips it back through NSDate. Each vector includes
-the decimal integer and its 4-byte big-endian hex representation (matching HFS+ on-disk byte order).
+the decimal integer and its 4-byte big-endian hexadecimal representation (matching HFS+ on-disk byte
+order).
 
 ## Building and Running
 

@@ -17,8 +17,8 @@ frameworks. It constructs each date with NSCalendar (using the Gregorian calenda
 NSDateComponents, reads the timestamp via NSDate's timeIntervalSinceReferenceDate method, and
 round-trips it back through NSDate dateWithTimeIntervalSinceReferenceDate.
 
-Each vector records the 64-bit double value, the 32-bit float conversion, the exact IEEE 754 hex
-bit representations for both widths, and the little-endian 8-byte hex encoding.
+Each vector records the 64-bit double value, the 32-bit float conversion, the exact IEEE 754
+hexadecimal bit representations for both widths, and the little-endian 8-byte hexadecimal encoding.
 
 ## Building and Running
 

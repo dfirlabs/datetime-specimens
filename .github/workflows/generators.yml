@@ -9,6 +9,24 @@ on:
 permissions:
   contents: read
 jobs:
+  run_dotnet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        dotnet-version: '8.0.x'
+    - name: Generate specimens
+      run: |
+        dotnet run --project dotnet_datetime -- specimens/dotnet_datetime.json
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: specimens-dotnet
+        path: |
+          specimens/dotnet_datetime.json
   run_linux:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -88,3 +106,33 @@ jobs:
           specimens/iso8601.json
           specimens/rfc2822.json
           specimens/uuid_time.json
+  run_windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+    - name: Build generators
+      shell: cmd
+      run: |
+        for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VS_PATH=%%i
+        call "%VS_PATH%\VC\Auxiliary\Build\vcvars64.bat"
+        cl /nologo /W4 /O2 /Fe:fat_date_time\generator.exe fat_date_time\generator.c
+        cl /nologo /W4 /O2 /Fe:filetime\generator.exe filetime\generator.c
+        cl /nologo /W4 /O2 /Fe:ole_automation_date\generator.exe ole_automation_date\generator.c oleaut32.lib
+        cl /nologo /W4 /O2 /Fe:systemtime\generator.exe systemtime\generator.c
+    - name: Generate specimens
+      run: |
+        fat_date_time\generator.exe specimens\fat_date_time.json
+        filetime\generator.exe specimens\filetime.json
+        ole_automation_date\generator.exe specimens\ole_automation_date.json
+        systemtime\generator.exe specimens\systemtime.json
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: specimens-windows
+        path: |
+          specimens\fat_date_time.json
+          specimens\filetime.json
+          specimens\ole_automation_date.json
+          specimens\systemtime.json

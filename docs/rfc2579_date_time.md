@@ -17,7 +17,7 @@ Source file: [rfc2579_date_time/rfc2579_date_time_generator.c](../rfc2579_date_t
 The generator is written in C and links against the Net-SNMP library (libnetsnmp). For each test
 case, it converts a UTC instant to time_t via timegm, configures the process time zone using TZ and
 tzset, and calls Net-SNMP's reference date_n_time function from net-snmp/library/snmp-tc.h. It
-records the returned hex octets, byte count, and decoded 10-element tuple.
+records the returned hexadecimal octets, byte count, and decoded 10-element tuple.
 
 ## Building and Running
 
